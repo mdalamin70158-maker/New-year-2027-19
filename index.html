@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ জন্মদিন, আমার ভালোবাসা ❤️</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        body {
+            background: radial-gradient(circle at center, #2b0924 0%, #0d020a 100%);
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        .card-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            border-radius: 25px;
+            padding: 35px 25px;
+            max-width: 90%;
+            width: 550px;
+            z-index: 10;
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.25);
+            animation: floatCard 4s ease-in-out infinite;
+        }
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        h1 {
+            color: #ff69b4;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.7);
+        }
+        .message-box {
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #ffe4e1;
+            transition: opacity 1s ease-in-out;
+        }
+        /* কেক এবং মোমবাতি */
+        .cake-section {
+            margin-top: 25px;
+            position: relative;
+            display: inline-block;
+        }
+        .cake {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 15px rgba(255, 165, 0, 0.6));
+        }
+        .flame {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 22px;
+            background: radial-gradient(circle, #fff 10%, #ffae00 60%, #ff4500 100%);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.3s infinite alternate;
+            box-shadow: 0 0 20px #ffae00, 0 0 40px #ff4500;
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+            100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+        }
+        /* বেলুন ও ফুল */
+        .floating-item {
+            position: absolute;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes riseUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(20deg); opacity: 0.7; }
+        }
+        @keyframes fallDown {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.6; }
+        }
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        button {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            border: none;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <h1>শুভ জন্মদিন, আমার ভালোবাসা! ❤️</h1>
+        <div class="message-box" id="message"></div>
+        
+        <div class="cake-section">
+            <div class="flame"></div>
+            <div class="cake">🎂</div>
+        </div>
+
+        <div class="controls">
+            <button onclick="prevMsg()">⬅️ আগের বার্তা</button>
+            <button onclick="nextMsg()">পরের বার্তা ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            "শুভ জন্মদিন! ❤️ তুমি আমার জীবনে আসার পর থেকে প্রতিটা দিন আরও সুন্দর লাগে। দোয়া করি তোমার সব স্বপ্ন পূরণ হোক, আর প্রতিটা স্বপ্নের পাশে যেন আমি থাকতে পারি। অনেক ভালোবাসি তোমাকে।",
+            "শুভ জন্মদিন, আমার ভালোবাসা! 🥰 তুমি আমার সবচেয়ে প্রিয় মানুষ। সবসময় এমন হাসিখুশি থেকো।",
+            "শুভ জন্মদিন ❤️ ভালো সময়, খারাপ সময়, সবসময় আমার পাশে থাকার জন্য ধন্যবাদ। তোমাকে পেয়ে আমি সত্যিই ভাগ্যবান। আল্লাহ তোমাকে সুস্থ রাখুন, সুখে রাখুন, আর আমাদের একসাথে রাখুন।"
+        ];
+
+        let currentIndex = 0;
+        const msgElement = document.getElementById('message');
+
+        function showMessage(index) {
+            msgElement.style.opacity = 0;
+            setTimeout(() => {
+                msgElement.innerText = messages[index];
+                msgElement.style.opacity = 1;
+            }, 500);
+        }
+
+        function nextMsg() {
+            currentIndex = (currentIndex + 1) % messages.length;
+            showMessage(currentIndex);
+        }
+
+        function prevMsg() {
+            currentIndex = (currentIndex - 1 + messages.length) % messages.length;
+            showMessage(currentIndex);
+        }
+
+        // প্রথম মেসেজ দেখানো এবং প্রতি ৮ সেকেন্ড পরপর অটোমেটিক পরিবর্তন
+        showMessage(0);
+        setInterval(nextMsg, 8000);
+
+        // বেলুন ও ফুলের অ্যানিমেশন তৈরি
+        const balloons = ['🎈', '🎈', '💖', '🎈'];
+        const flowers = ['🌸', '🌹', '🌺', '🌷', '✨'];
+
+        function createFloatingElement() {
+            const el = document.createElement('div');
+            el.classList.add('floating-item');
+            
+            const isBalloon = Math.random() > 0.5;
+            if (isBalloon) {
+                el.innerText = balloons[Math.floor(Math.random() * balloons.length)];
+                el.style.fontSize = (Math.random() * 20 + 25) + 'px';
+                el.style.animation = `riseUp ${Math.random() * 5 + 6}s linear forwards`;
+            } else {
+                el.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+                el.style.fontSize = (Math.random() * 15 + 18) + 'px';
+                el.style.animation = `fallDown ${Math.random() * 5 + 6}s linear forwards`;
+            }
+
+            el.style.left = Math.random() * 100 + 'vw';
+            document.body.appendChild(el);
+
+            setTimeout(() => {
+                el.remove();
+            }, 11000);
+        }
+
+        setInterval(createFloatingElement, 450);
+    </script>
+</body>
+</html>
